@@ -1,0 +1,324 @@
+[
+  {
+    "site": "Woohoo",
+    "url": "https://www.woohoo.in/playstation-e-gift-instant-voucher",
+    "checker": "woohoo",
+    "priority": true,
+    "fast": true,
+    "relay": true,
+    "fast_interval": 4,
+    "jitter": 0.05,
+    "note": "Fetched only through the Cloudflare relay (RELAY_URL / RELAY_KEY), every 4 s. ModelScope's own IP is blocked here. 4 relay listings x 21,600 checks a day = 86,400 requests, under Cloudflare's free 100,000."
+  },
+  {
+    "site": "E2Z Store",
+    "label": "new cards",
+    "url": "https://e2zstore.com/category/psn-india/",
+    "checker": "wc_store",
+    "priority": true,
+    "categories": [
+      "psn-india"
+    ],
+    "search_terms": [],
+    "exclude": [
+      8673,
+      8590,
+      8626,
+      8677,
+      383915
+    ],
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1,
+    "note": "OFF: ModelScope's IP is blocked by E2Z, and sending this through the relay too would push the day over Cloudflare's free 100,000 requests. Set enabled to true (and relay to true) only if you drop another relay listing. Finds any other PSN card E2Z adds to its PSN India category (one Store API call, every 4.5 s). The five Rs 1,000-5,000 cards are excluded here because the 2 s target below already watches them, so a restock can't ping twice.",
+    "enabled": false
+  },
+  {
+    "site": "E2Z Store",
+    "label": "₹1000–5000",
+    "url": "https://e2zstore.com/category/psn-india/",
+    "checker": "wc_store_ids",
+    "priority": true,
+    "fast": true,
+    "products": {
+      "1000": 8673,
+      "2000": 8590,
+      "3000": 8626,
+      "4000": 8677,
+      "5000": 383915
+    },
+    "note": "Fetched only through the Cloudflare relay (RELAY_URL / RELAY_KEY), every 4 s. ModelScope's own IP is blocked here. 4 relay listings x 21,600 checks a day = 86,400 requests, under Cloudflare's free 100,000. All five cards in ONE request to E2Z's WooCommerce Store API (product ids from the five product pages). Alert links go to each product page.",
+    "relay": true,
+    "fast_interval": 4,
+    "jitter": 0.05
+  },
+  {
+    "site": "Rooter Shop",
+    "url": "https://shop.rooter.gg/product/playstation-gift-cards?creditPurchase=false",
+    "checker": "rooter",
+    "priority": true,
+    "fast": true
+  },
+  {
+    "site": "Amazon",
+    "label": "#1",
+    "url": "https://amzn.in/d/0fPXZlTY",
+    "checker": "amazon",
+    "priority": true,
+    "denom": 2000,
+    "note": "Fetched only through the Cloudflare relay (RELAY_URL / RELAY_KEY), every 4 s. ModelScope's own IP is blocked here. 4 relay listings x 21,600 checks a day = 86,400 requests, under Cloudflare's free 100,000. A captcha counts as 'blocked', never as in stock.",
+    "fast": true,
+    "fast_interval": 4,
+    "relay": true,
+    "jitter": 0.05,
+    "asin": "B093QF35KZ"
+  },
+  {
+    "site": "Amazon",
+    "label": "#2",
+    "url": "https://amzn.in/d/05k4n4xj",
+    "checker": "amazon",
+    "priority": true,
+    "denom": 4000,
+    "note": "Fetched only through the Cloudflare relay (RELAY_URL / RELAY_KEY), every 4 s. ModelScope's own IP is blocked here. 4 relay listings x 21,600 checks a day = 86,400 requests, under Cloudflare's free 100,000. A captcha counts as 'blocked', never as in stock.",
+    "fast": true,
+    "fast_interval": 4,
+    "relay": true,
+    "jitter": 0.05,
+    "asin": "B07K6RYVJ5"
+  },
+  {
+    "site": "Simply Gaming",
+    "url": "https://www.simplygaming.in/products/psn-gift-card-2000-inr-india",
+    "checker": "shopify",
+    "priority": false,
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1
+  },
+  {
+    "site": "Hitech Gamez",
+    "url": "https://hitechgamez.in/product-category/gift-cards/",
+    "checker": "wc_store",
+    "priority": false,
+    "categories": [
+      109
+    ],
+    "search_terms": [],
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1,
+    "note": "Your gift-card category (id 109) read through the shop's Store API: one small JSON call instead of the 260 KB category page. Only PSN/PlayStation cards are picked out."
+  },
+  {
+    "site": "Hitech Gamez",
+    "label": "store search",
+    "url": "https://hitechgamez.in/",
+    "checker": "wc_store",
+    "priority": false,
+    "search_terms": [
+      "psn",
+      "playstation"
+    ],
+    "note": "Searches the whole shop ('psn' and 'playstation') through its public WooCommerce Store API, so a PSN card listed anywhere is caught. Two tiny calls every 4.5 s.",
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1
+  },
+  {
+    "site": "Digistore",
+    "label": "₹1000–5000",
+    "url": "https://digistore.co.in/playstation-1000-wallet-topup/",
+    "checker": "wc_store_ids",
+    "priority": false,
+    "products": {
+      "1000": 26,
+      "2000": 3477,
+      "3000": 3479,
+      "5000": 3481
+    },
+    "links": {
+      "1000": "https://digistore.co.in/playstation-1000-wallet-topup/",
+      "2000": "https://digistore.co.in/psn-2000-wallet-topup/",
+      "3000": "https://digistore.co.in/psn-3000-wallet-topup/",
+      "5000": "https://digistore.co.in/psn-5000-wallet-topup/"
+    },
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1,
+    "note": "Your four Digistore links in ONE request to Digistore's WooCommerce Store API (ids 26, 3477, 3479, 3481 from the shop's own product list). Alert links go to each product page."
+  },
+  {
+    "site": "Games The Shop",
+    "url": "https://www.gamestheshop.com/product/2153a461-7203-4802-aac4-283be4c775d3?variant=09df672e-b598-4b2d-9b3e-e1ca1dd9d205",
+    "checker": "gamestheshop",
+    "priority": false,
+    "label": "#1",
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1,
+    "note": "Own loop every 4.5 s on the shop's product API. Its API allows 100 requests a minute per address; the five links together use about 67."
+  },
+  {
+    "site": "Games The Shop",
+    "url": "https://www.gamestheshop.com/product/d117bc23-1c4b-4330-b7f3-f90c71d9a5b3?variant=cb05d659-beac-47d7-85ff-8bfed95f47cf",
+    "checker": "gamestheshop",
+    "priority": false,
+    "label": "#2",
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1,
+    "note": "Own loop every 4.5 s on the shop's product API. Its API allows 100 requests a minute per address; the five links together use about 67."
+  },
+  {
+    "site": "Games The Shop",
+    "url": "https://www.gamestheshop.com/product/f528de33-a760-4fea-9b04-3d150b24a116?variant=7e6631a0-0d65-4907-89b7-4ab5e24397cc",
+    "checker": "gamestheshop",
+    "priority": false,
+    "label": "#3",
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1,
+    "note": "Own loop every 4.5 s on the shop's product API. Its API allows 100 requests a minute per address; the five links together use about 67."
+  },
+  {
+    "site": "Games The Shop",
+    "url": "https://www.gamestheshop.com/product/7b96ea3c-96ea-436b-8d9d-71d1aa6036d5?variant=250dd1e0-c1e6-41c4-b14a-92a857f6c021",
+    "checker": "gamestheshop",
+    "priority": false,
+    "label": "#4",
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1,
+    "note": "Own loop every 4.5 s on the shop's product API. Its API allows 100 requests a minute per address; the five links together use about 67."
+  },
+  {
+    "site": "Games The Shop",
+    "url": "https://www.gamestheshop.com/product/57ffc696-2241-45b1-af43-736209293710?variant=9d31fdcf-28e8-451c-b3f7-a89a88b86a6f",
+    "checker": "gamestheshop",
+    "priority": false,
+    "label": "#5",
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1,
+    "note": "Own loop every 4.5 s on the shop's product API. Its API allows 100 requests a minute per address; the five links together use about 67."
+  },
+  {
+    "site": "Blinkit",
+    "url": "https://blinkit.com/prn/x/prid/698594",
+    "checker": "jsonld",
+    "priority": false,
+    "label": "#1",
+    "denom": 3000,
+    "note": "Value taken from the listing price (the title has no value).",
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1
+  },
+  {
+    "site": "Blinkit",
+    "url": "https://blinkit.com/prn/x/prid/698593",
+    "checker": "jsonld",
+    "priority": false,
+    "label": "#2",
+    "denom": 2000,
+    "note": "Value taken from the listing price (the title has no value).",
+    "fast": true,
+    "fast_interval": 4.5,
+    "jitter": 0.1
+  },
+  {
+    "site": "Flipkart",
+    "url": "https://dl.flipkart.com/dl/playstation-rs-1000-inr-gift-card/p/itm3d59225ae5e13?pid=DGVH9SWYDRPHZ2GW&lid=LSTDGVH9SWYDRPHZ2GWWSYTCK&hl_lid=&marketplace=FLIPKART&fm=eyJ3dHAiOiJhdGxhc19wcm9kdWN0X3N1bW1hcnlfZ3JpZF9lbGVjdHJvbmljcyIsInBycHQiOiJzcCIsIm1pZCI6ImFkcyJ9&ctx=eyJkZWxpdmVyZWRCeSI6IiIsImRpc3BsYXlQcmljZSI6IjEwMDAifQ==",
+    "checker": "jsonld",
+    "priority": true,
+    "label": "#1",
+    "denom": 1000,
+    "fast": true,
+    "relay": 2,
+    "fast_interval": 4,
+    "jitter": 0.05,
+    "note": "Fetched only through Cloudflare relay 2 (RELAY2_URL / RELAY2_KEY): a Worker on a SECOND Cloudflare account, so it has its own free 100,000 requests a day. ModelScope's own IP gets HTTP 429 from Flipkart. 4 Flipkart listings x 21,600 checks a day (every 4 s) = 86,400 requests on that account."
+  },
+  {
+    "site": "Flipkart",
+    "url": "https://dl.flipkart.com/s/6F_ZPbNNNN",
+    "checker": "jsonld",
+    "priority": true,
+    "label": "#2",
+    "denom": 2000,
+    "fast": true,
+    "relay": 2,
+    "fast_interval": 4,
+    "jitter": 0.05,
+    "note": "Fetched only through Cloudflare relay 2 (RELAY2_URL / RELAY2_KEY): a Worker on a SECOND Cloudflare account, so it has its own free 100,000 requests a day. ModelScope's own IP gets HTTP 429 from Flipkart. 4 Flipkart listings x 21,600 checks a day (every 4 s) = 86,400 requests on that account."
+  },
+  {
+    "site": "Flipkart",
+    "url": "https://dl.flipkart.com/s/6FtBdbNNNN",
+    "checker": "jsonld",
+    "priority": true,
+    "label": "#3",
+    "denom": 3000,
+    "fast": true,
+    "relay": 2,
+    "fast_interval": 4,
+    "jitter": 0.05,
+    "note": "Fetched only through Cloudflare relay 2 (RELAY2_URL / RELAY2_KEY): a Worker on a SECOND Cloudflare account, so it has its own free 100,000 requests a day. ModelScope's own IP gets HTTP 429 from Flipkart. 4 Flipkart listings x 21,600 checks a day (every 4 s) = 86,400 requests on that account."
+  },
+  {
+    "site": "Flipkart",
+    "url": "https://dl.flipkart.com/s/6dGf96NNNN",
+    "checker": "jsonld",
+    "priority": true,
+    "label": "#4",
+    "denom": 5000,
+    "fast": true,
+    "relay": 2,
+    "fast_interval": 4,
+    "jitter": 0.05,
+    "note": "Fetched only through Cloudflare relay 2 (RELAY2_URL / RELAY2_KEY): a Worker on a SECOND Cloudflare account, so it has its own free 100,000 requests a day. ModelScope's own IP gets HTTP 429 from Flipkart. 4 Flipkart listings x 21,600 checks a day (every 4 s) = 86,400 requests on that account."
+  },
+  {
+    "site": "KRGKart",
+    "url": "https://krgkart.com/product/sony-playstation-gift-card-rs-5000-instant-delivery/",
+    "checker": "jsonld",
+    "priority": false,
+    "label": "#1",
+    "note": "Cloudflare blocks every request from a server (HTTP 403 challenge, all methods tried on 11 Nov). Adaptive: while blocked it backs off 60 s, 2, 4, 8, 16 min, then tries once every 30 min, so it never hammers Cloudflare. If a read ever works (maybe from ModelScope's network), it runs every 5 s until the next block. Never alerts from a blocked page.",
+    "denom": 5000,
+    "fast": true,
+    "fast_interval": 5,
+    "jitter": 0.1,
+    "block_backoff": 60,
+    "max_backoff": 1800
+  },
+  {
+    "site": "KRGKart",
+    "url": "https://krgkart.com/product/sony-playstation-gift-card-rs-2000-instant-delivery/",
+    "checker": "jsonld",
+    "priority": false,
+    "label": "#2",
+    "note": "Cloudflare blocks every request from a server (HTTP 403 challenge, all methods tried on 11 Nov). Adaptive: while blocked it backs off 60 s, 2, 4, 8, 16 min, then tries once every 30 min, so it never hammers Cloudflare. If a read ever works (maybe from ModelScope's network), it runs every 5 s until the next block. Never alerts from a blocked page.",
+    "denom": 2000,
+    "fast": true,
+    "fast_interval": 5,
+    "jitter": 0.1,
+    "block_backoff": 60,
+    "max_backoff": 1800
+  },
+  {
+    "site": "KRGKart",
+    "url": "https://krgkart.com/product/sony-playstation-gift-card-rs-3000-instant-delivery/",
+    "checker": "jsonld",
+    "priority": false,
+    "label": "#3",
+    "note": "Cloudflare blocks every request from a server (HTTP 403 challenge, all methods tried on 11 Nov). Adaptive: while blocked it backs off 60 s, 2, 4, 8, 16 min, then tries once every 30 min, so it never hammers Cloudflare. If a read ever works (maybe from ModelScope's network), it runs every 5 s until the next block. Never alerts from a blocked page.",
+    "denom": 3000,
+    "fast": true,
+    "fast_interval": 5,
+    "jitter": 0.1,
+    "block_backoff": 60,
+    "max_backoff": 1800
+  }
+]

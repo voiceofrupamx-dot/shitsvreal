@@ -1,0 +1,25 @@
+# Render Blueprint: New > Blueprint, pick this repo, then fill in the 6 secrets.
+services:
+  - type: web
+    name: psn-stock-bot
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ALLOWED_DENOMS
+        value: 1000,2000,3000,4000,5000
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: RELAY_URL
+        sync: false
+      - key: RELAY_KEY
+        sync: false
+      - key: RELAY2_URL
+        sync: false
+      - key: RELAY2_KEY
+        sync: false
